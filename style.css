@@ -1,0 +1,574 @@
+/* ============================================
+   style.css — Course Selection Portal
+   Assignment 5: Fundamentals of Web Development
+   ============================================ */
+
+/* ---- CSS Variables (Theme) ---- */
+:root {
+  --clr-bg: #0d0f1a;
+  --clr-surface: #161928;
+  --clr-card: #1c2035;
+  --clr-card-hover: #222840;
+  --clr-accent: #f5a623;
+  --clr-accent2: #e05c2f;
+  --clr-text: #e8eaf0;
+  --clr-text-muted: #8890aa;
+  --clr-border: #2a2f4a;
+  --clr-selected: #1a3a2a;
+  --clr-selected-border: #38c97a;
+  --font-display: 'Playfair Display', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --radius: 16px;
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --transition: 0.3s ease;
+}
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ============================================
+   HEADER & NAVBAR
+   ============================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13, 15, 26, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.header-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--clr-accent);
+}
+
+.logo-icon {
+  font-size: 1.6rem;
+}
+
+/* Nav links */
+.navbar {
+  display: flex;
+  gap: 8px;
+}
+.search-box {
+  margin-left: 24px;
+}
+
+.search-box input {
+  background: var(--clr-card);
+  border: 1px solid var(--clr-border);
+  color: var(--clr-text);
+  padding: 10px 16px;
+  border-radius: 10px;
+  outline: none;
+  width: 220px;
+  font-family: var(--font-body);
+  transition: var(--transition);
+}
+
+.search-box input:focus {
+  border-color: var(--clr-accent);
+  box-shadow: 0 0 12px rgba(245,166,35,0.25);
+}
+.nav-link {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--clr-text-muted);
+  transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--clr-text);
+  background: var(--clr-surface);
+}
+
+/* Hamburger (mobile) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.hamburger span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--clr-text);
+  border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* Mobile nav dropdown */
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background: var(--clr-surface);
+  border-top: 1px solid var(--clr-border);
+  padding: 12px 24px;
+  gap: 4px;
+}
+
+.mobile-nav.open {
+  display: flex;
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  padding: 80px 24px;
+  background: linear-gradient(135deg, #0d0f1a 60%, #1a1232 100%);
+}
+
+.hero-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.hero-tag {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--clr-accent);
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--clr-text);
+  margin-bottom: 20px;
+}
+
+.hero-title .accent {
+  color: var(--clr-accent);
+}
+
+.hero-sub {
+  color: var(--clr-text-muted);
+  font-size: 1.05rem;
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+
+.btn-primary {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--clr-accent), var(--clr-accent2));
+  color: #0d0f1a;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 14px 32px;
+  border-radius: 50px;
+  transition: var(--transition);
+  box-shadow: 0 4px 20px rgba(245, 166, 35, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(245, 166, 35, 0.45);
+}
+
+/* Decorative shape in hero */
+.hero-shape {
+  position: absolute;
+  right: -100px;
+  top: -100px;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245,166,35,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ============================================
+   SELECTED COURSE BANNER
+   ============================================ */
+.selected-banner {
+  display: none; /* Hidden by default; shown via JS */
+  background: var(--clr-selected);
+  border-top: 2px solid var(--clr-selected-border);
+  border-bottom: 2px solid var(--clr-selected-border);
+  padding: 16px 24px;
+  animation: slideDown 0.4s ease;
+}
+
+/* Slide-down animation when banner appears */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.selected-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.selected-label {
+  font-weight: 600;
+  color: var(--clr-selected-border);
+}
+
+.selected-course-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--clr-text);
+}
+
+.btn-clear {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid var(--clr-text-muted);
+  color: var(--clr-text-muted);
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: var(--font-body);
+  transition: var(--transition);
+}
+
+.btn-clear:hover {
+  border-color: var(--clr-text);
+  color: var(--clr-text);
+}
+
+/* ============================================
+   COURSES SECTION
+   ============================================ */
+.courses-section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 24px;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--clr-text);
+}
+
+.section-sub {
+  color: var(--clr-text-muted);
+  font-size: 1rem;
+}
+
+/* Course Cards Grid */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* Individual Course Card */
+.course-card {
+  background: var(--clr-card);
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius);
+  padding: 28px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.course-card::before {
+  /* Subtle top glow accent */
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--clr-accent), var(--clr-accent2));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.course-card:hover {
+  background: var(--clr-card-hover);
+  border-color: var(--clr-accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.course-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Selected state for a card */
+.course-card.selected {
+  border-color: var(--clr-selected-border);
+  background: #182a22;
+}
+
+.course-card.selected::before {
+  background: var(--clr-selected-border);
+  transform: scaleX(1);
+}
+
+/* Badge (Beginner / Intermediate / Advanced) */
+.card-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(245, 166, 35, 0.12);
+  color: var(--clr-accent);
+  width: fit-content;
+}
+
+/* Course icon */
+.card-icon {
+  font-size: 2.4rem;
+}
+
+/* Card body text */
+.card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.course-code {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--clr-accent2);
+}
+
+.course-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--clr-text);
+  line-height: 1.3;
+}
+
+.course-desc {
+  font-size: 0.9rem;
+  color: var(--clr-text-muted);
+  line-height: 1.55;
+}
+
+.course-instructor {
+  font-size: 0.85rem;
+  color: var(--clr-text-muted);
+  margin-top: 4px;
+}
+
+/* Select Course Button */
+.btn-select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid var(--clr-accent);
+  background: transparent;
+  color: var(--clr-accent);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.btn-select:hover {
+  background: var(--clr-accent);
+  color: #0d0f1a;
+}
+
+/* Selected button state */
+.btn-select.enrolled {
+  background: var(--clr-selected-border);
+  border-color: var(--clr-selected-border);
+  color: #0d0f1a;
+  cursor: default;
+}
+
+/* ============================================
+   ABOUT SECTION
+   ============================================ */
+.about-section {
+  background: var(--clr-surface);
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+  padding: 72px 24px;
+}
+
+.about-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-inner .section-title {
+  margin-bottom: 20px;
+}
+
+.about-inner p {
+  color: var(--clr-text-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* ============================================
+   CONTACT SECTION
+   ============================================ */
+.contact-section {
+  padding: 72px 24px;
+}
+
+.contact-inner {
+  max-width: 700px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-inner .section-title {
+  margin-bottom: 24px;
+}
+
+.contact-inner p {
+  color: var(--clr-text-muted);
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.site-footer {
+  background: #080a12;
+  border-top: 1px solid var(--clr-border);
+  text-align: center;
+  padding: 24px;
+  color: var(--clr-text-muted);
+  font-size: 0.85rem;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .navbar {
+    display: none; /* Hide desktop nav on mobile */
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .hero {
+    padding: 60px 20px;
+    min-height: auto;
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .courses-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .courses-section {
+    padding: 60px 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .courses-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    font-size: 1.9rem;
+  }
+
+  .selected-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn-clear {
+    margin-left: 0;
+  }
+}

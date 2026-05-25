@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Course Selection Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+   
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🎓</span>
+        <span class="logo-text">EduPortal</span>
+      </div>
+
+      <!-- NAVIGATION BAR -->
+      <nav class="navbar">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#courses" class="nav-link">Courses</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Hamburger for mobile -->
+       <div class="search-box">
+  <input type="text" id="searchInput" placeholder="Search courses..." />
+</div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile nav -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#home" class="nav-link">Home</a>
+      <a href="#courses" class="nav-link">Courses</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+  </header>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-tag">Welcome to EduPortal</p>
+      <h1 class="hero-title">Find Your<br /><span class="accent">Perfect Course</span></h1>
+      <p class="hero-sub">Browse our curated list of courses and enroll in the one that matches your goals.</p>
+      <a href="#courses" class="btn-primary">Explore Courses</a>
+    </div>
+    <div class="hero-shape"></div>
+  </section>
+
+  <!-- ========== SELECTED COURSE BANNER ========== -->
+  <!-- This section is hidden by default and shown by JavaScript when a course is selected -->
+  <section class="selected-banner" id="selectedBanner">
+    <div class="selected-inner">
+      <span class="selected-label">✅ You have selected:</span>
+      <span class="selected-course-name" id="selectedCourseName">—</span>
+      <button class="btn-clear" id="clearBtn">Clear Selection</button>
+    </div>
+  </section>
+
+  <!-- ========== COURSES SECTION ========== -->
+  <section class="courses-section" id="courses">
+    <div class="section-header">
+      <h2 class="section-title">Available Courses</h2>
+      <p class="section-sub">Choose from the courses listed below. Click <strong>Select Course</strong> to enroll.</p>
+    </div>
+
+    <!-- Course Cards Grid -->
+    <div class="courses-grid">
+
+      <!-- Course Card 1 -->
+      <div class="course-card" id="card-ML">
+        <div class="card-badge">4th Semester</div>
+        <div class="card-icon">🤖</div>
+        <div class="card-body">
+          <p class="course-code">ML</p>
+          <h3 class="course-name">Machine Learning</h3>
+          <p class="course-desc">Explore supervised and unsupervised learning algorithms, model evaluation, and real-world AI applications using modern ML frameworks.</p>
+          <p class="course-instructor">👨‍🏫 Dr. Ashwini B</p>
+        </div>
+        <button class="btn-select" onclick="selectCourse('ML', 'Machine Learning')">Select Course</button>
+      </div>
+
+      <!-- Course Card 2 -->
+      <div class="course-card" id="card-CN">
+        <div class="card-badge">4th Semester</div>
+        <div class="card-icon">🌐</div>
+        <div class="card-body">
+          <p class="course-code">CN</p>
+          <h3 class="course-name">Computer Networks</h3>
+          <p class="course-desc">Study the fundamentals of data communication, network protocols, TCP/IP stack, routing, and network security principles.</p>
+          <p class="course-instructor">👨‍🏫 Dr. Bijoy Chand Chatterjee</p>
+        </div>
+        <button class="btn-select" onclick="selectCourse('CN', 'Computer Networks')">Select Course</button>
+      </div>
+
+      <!-- Course Card 3 -->
+      <div class="course-card" id="card-OS">
+        <div class="card-badge">4th Semester</div>
+        <div class="card-icon">🖥️</div>
+        <div class="card-body">
+          <p class="course-code">OS</p>
+          <h3 class="course-name">Operating Systems</h3>
+          <p class="course-desc">Understand core OS concepts including process management, memory management, file systems, scheduling, and concurrency.</p>
+          <p class="course-instructor">👨‍🏫 Dr. Shashank Sheshar Singh</p>
+        </div>
+        <button class="btn-select" onclick="selectCourse('OS', 'Operating Systems')">Select Course</button>
+      </div>
+
+      <!-- Course Card 4 -->
+      <div class="course-card" id="card-CS">
+        <div class="card-badge">4th Semester</div>
+        <div class="card-icon">🔐</div>
+        <div class="card-body">
+          <p class="course-code">CS</p>
+          <h3 class="course-name">Fundamentals of Cyber Security</h3>
+          <p class="course-desc">Learn about cybersecurity threats, vulnerabilities, cryptography, ethical hacking, and strategies to protect digital systems.</p>
+          <p class="course-instructor">👨‍🏫 Dr. Amit Shukla</p>
+        </div>
+        <button class="btn-select" onclick="selectCourse('CS', 'Fundamentals of Cyber Security')">Select Course</button>
+      </div>
+
+      <!-- Course Card 5 -->
+      <div class="course-card" id="card-DSc">
+        <div class="card-badge">4th Semester</div>
+        <div class="card-icon">📊</div>
+        <div class="card-body">
+          <p class="course-code">DSc</p>
+          <h3 class="course-name">Fundamentals of Data Science</h3>
+          <p class="course-desc">Gain practical skills in data wrangling, statistical analysis, data visualization, and extracting actionable insights from datasets.</p>
+          <p class="course-instructor">👨‍🏫 Dr. Taniya Seth</p>
+        </div>
+        <button class="btn-select" onclick="selectCourse('DSc', 'Fundamentals of Data Science')">Select Course</button>
+      </div>
+
+      <!-- Course Card 6 -->
+      <div class="course-card" id="card-CaseStudy">
+        <div class="card-badge">4th Semester</div>
+        <div class="card-icon">📋</div>
+        <div class="card-body">
+          <p class="course-code">Case Study</p>
+          <h3 class="course-name">Case Study</h3>
+          <p class="course-desc">Analyze real-world technology and business problems through structured case studies to develop critical thinking and problem-solving skills.</p>
+          <p class="course-instructor">👨‍🏫 Dr. Reshma Rastogi</p>
+        </div>
+        <button class="btn-select" onclick="selectCourse('CaseStudy', 'Case Study')">Select Course</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section class="about-section" id="about">
+    <div class="about-inner">
+      <h2 class="section-title">About EduPortal</h2>
+      <p>EduPortal is the course selection portal for the Department of Computer Science & Engineering, Faculty of Engineering & Technology, South Asian University. We offer industry-relevant courses for B.Tech and Dual Degree (B.Tech-M.Tech) students, taught by experienced faculty.</p>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner">
+      <h2 class="section-title">Contact Us</h2>
+      <p>📧 vasug723@gmail.com</p>
+      <p>📞 +91 8950125619</p>
+      <p>📍 South Asian University, New Delhi, India</p>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <p>© 2025 EduPortal — Department of Computer Science & Engineering, South Asian University | B.Tech 2nd Semester, Winter 2025-26</p>
+  </footer>
+
+  <!-- Link to JavaScript file -->
+  <script src="script.js"></script>
+
+</body>
+</html>
